@@ -1,0 +1,316 @@
+/* ---------- Genel ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #fff3f3;
+  color: #000000;
+}
+
+a {
+  color: #6d28d9;  /*listedeki albümlerin rengi*/
+}
+
+main {   
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px;  /*üstte ve yanlarda kalan piksel sayısı*/
+}
+
+main.dar {
+  max-width: 560px;   /*albüm öner kısmının genişliği*/
+}
+
+h1 {
+  margin-top: 0;
+}
+
+/* ---------- Üst menü ---------- */
+header {
+  background: #0d9dd6;
+  color: white;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+nav a {
+  color: #ddd;
+  text-decoration: none;
+  margin-left: 16px;       /*albümler şarkı listesi arası boşluk*/
+}
+
+nav a:hover,
+nav a.aktif {
+  color: white;
+  border-bottom: 2px solid #a78bfa;    /*---- çizgi  kalınlığı-----*/
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #d71212;
+  font-size: 14px;  /*cen 227*/
+}
+
+/* ---------- Liste sayfası ---------- */
+#arama {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 100px;  /*kartlar arası boşluklar*/
+}
+
+.kart {
+  background: white;
+  border-radius: 8px;
+  padding: 12px;    /*kartların iç büyüklüğü*/
+  text-decoration: none;
+  color: #222;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.kart:hover {
+  transform: translateY(-16px); /*imleci kartların üzerine götürünce hareket ediyor*/ 
+}
+
+.kart h3 {
+  margin: 10px 0 4px;  /*albüm ismi ve kart arası yazı boşluğu*/
+  font-size: 16px;
+}
+
+.kart p {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+
+/* Albüm kapağı (renkli kare) */
+.kapak {
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
+  color: rgb(238, 225, 225);
+  font-weight: bold;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+}
+
+/* ---------- Detay sayfası ---------- */
+.geri {
+  display: inline-block;
+  margin-bottom: 16px; /*albümlere dön kısmı ile boşluk */
+}
+
+.detay-ust {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  background: rgb(162, 159, 159);  /*albüm detay arka plan*/
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.detay-ust .kapak {
+  width: 220px;
+  font-size: 22px;
+}
+
+.detay-ust h1 {
+  margin-bottom: 40px; /*the dark side of the moon altı*/
+}
+
+.detay-ust p {
+  margin: 6px 0;
+}
+
+/* Müzik çalar */
+.oynatici {
+  background: #1a153c;
+  color: white;  
+  padding: 14px 16px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.oynatici p {
+  margin: 0 0 10px;
+}
+
+/* Video şarkı seçilene kadar gizli */
+.oynatici iframe {
+  display: none;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: none;
+  border-radius: 6px;
+}
+
+.cal {
+  background: #6906e3; /*oynatıcı simgesinin rengi*/
+  color: rgb(255, 255, 255);
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+}
+
+.cal:hover {
+  background: #551d8d; /*oynatma düğmesi koyulaştırma*/
+}
+
+tr.caliyor {
+  background: #ede9fe;
+  font-weight: bold;
+}
+
+.sanatci {
+  font-size: 18px;
+  color: #6d06f4;
+}
+
+/* ---------- Tablo ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgb(255, 255, 255); /*şarkıların arka plan rengi*/
+}
+
+th,
+td {
+  padding: 10px;
+  text-align: left;    /*şarkıları sola yaslar*/
+  border-bottom: 1px solid #eee;  /*şarkılar arası boşluk*/
+}
+
+th {
+  background: #1e1b2e;  /* dinle şarkı süre arka plan*/
+  color: white;
+}
+
+tbody tr:hover {
+  background: #f3efff;   /*şarkının üstüne gelince gelen renk*/
+}
+
+.filtre {
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filtre select {
+  padding: 6px;
+}
+
+#ozet {
+  color: #666;
+}
+
+/* ---------- Form ---------- */
+form {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+label {
+  display: block;
+  margin-top: 12px; /*albüm öner kısmı metinler arası boşluk*/
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {/*kutucuklarla yapılan işlemler*/
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 15px;
+  /*resize: none;*/
+}
+
+.filtre select {
+  width: auto;
+}
+
+
+.hatali {
+  border-color: #ce0c0c !important; /*kutucuk rengi*/
+}
+
+.hata-mesaji {
+  color: #dc2626;  /*yazı rengi*/
+  font-size: 13px;
+}
+
+.bilgi {
+  color: #6d28d9;  /*benzer albüm önerirkenki yazı rengi*/
+  font-weight: bold;
+}
+
+.sonuc {
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.sonuc.basarili {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.sonuc.hata {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ---------- Buton ---------- */
+.buton {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 18px;
+  background: #6d28d9;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.buton:hover {
+  background: #5b21b6;
+}
+
+.bos {
+  color: #666;
+}
